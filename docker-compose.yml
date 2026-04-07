@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  scalper-bot:
+    image: shivagor/shark-bot-demo:latest
+    container_name: shark-bot-demo
+    ports:
+      - "8001:8001"
+    volumes:
+      # Persistent storage for everything: settings, trades, and logs
+      - ./data:/app/data
+    restart: unless-stopped
+    environment:
+      - TZ=Asia/Kolkata
+      - PORT=8001
+
+# Note: Before running, create a 'data' directory and ensure 
+# trade_db.csv exists if you want to migrate existing trades.
